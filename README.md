@@ -21,11 +21,11 @@ graph TB
     A[User Upload Resume] --> B[Resume Analysis Engine]
     B --> C[Google Gemini AI Processing]
     C --> D[Comprehensive Analysis Report]
-    
+
     E[Job Description Input] --> F[Job Matching Algorithm]
     F --> C
     C --> G[Compatibility Score & Gap Analysis]
-    
+
     H[Company Name Input] --> I[Multi-API Research Engine]
     I --> J[News API]
     I --> K[Alpha Vantage API]
@@ -33,17 +33,17 @@ graph TB
     J --> M[Company Intelligence Report]
     K --> M
     L --> M
-    
+
     N[Interview Preparation] --> C
     C --> O[Customized Interview Questions]
-    
+
     D --> P[Career Dashboard]
     G --> P
     M --> P
     O --> P
-    
+
     P --> Q[Session Persistence Storage]
-    
+
     style A fill:#2196F3,stroke:#1976D2,stroke-width:2px,color:#fff
     style B fill:#4CAF50,stroke:#388E3C,stroke-width:2px,color:#fff
     style C fill:#FF9800,stroke:#F57C00,stroke-width:2px,color:#fff
@@ -107,15 +107,15 @@ HireEdge AI is a comprehensive career assistant that gives you the **competitive
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/KshitizCodeHub/HireEdge-AI.git
-   cd "HireEdge AI"
+   git clone https://github.com/KshitizCodeHub/HireEdge_AI.git
+   cd HireEdge_AI
    ```
 
 2. **Install dependencies**
    ```bash
    pip install -r requirements.txt
    ```
-   
+
    **Note**: This includes LangChain for AI orchestration and Google Gemini integration.
 
 3. **Set up your API keys**
@@ -250,7 +250,7 @@ All API integrations are optional but recommended for full functionality:
 
 ## Contributing
 
-We welcome contributions! Please see our [Contributing Guidelines](CONTRIBUTING.md) for details.
+Contributions, issues, and feature requests are welcome via [GitHub Issues](https://github.com/KshitizCodeHub/HireEdge_AI/issues).
 
 ### Areas for Contribution
 - Additional API integrations
@@ -264,8 +264,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## Support
 
-- **Issues**: [GitHub Issues](https://github.com/KshitizCodeHub/HireEdge-AI/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/KshitizCodeHub/HireEdge-AI/discussions)
+- **Issues**: [GitHub Issues](https://github.com/KshitizCodeHub/HireEdge_AI/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/KshitizCodeHub/HireEdge_AI/discussions)
 - **Connect**: [Kshitiz's GitHub Profile](https://github.com/KshitizCodeHub)
 
 ## Acknowledgments
@@ -285,6 +285,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 [![Live Demo](https://img.shields.io/badge/🚀%20Try%20Live%20Demo-FF4B4B?style=for-the-badge)](https://hire-edge-ai.streamlit.app/)
 
-[![Star this repo](https://img.shields.io/github/stars/KshitizCodeHub/HireEdge-AI?style=social)](https://github.com/KshitizCodeHub/HireEdge-AI)
+[![Star this repo](https://img.shields.io/github/stars/KshitizCodeHub/HireEdge_AI?style=social)](https://github.com/KshitizCodeHub/HireEdge_AI)
 
 </div>
