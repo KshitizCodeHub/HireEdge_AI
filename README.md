@@ -21,11 +21,11 @@ graph TB
     A[User Upload Resume] --> B[Resume Analysis Engine]
     B --> C[Google Gemini AI Processing]
     C --> D[Comprehensive Analysis Report]
-    
+
     E[Job Description Input] --> F[Job Matching Algorithm]
     F --> C
     C --> G[Compatibility Score & Gap Analysis]
-    
+
     H[Company Name Input] --> I[Multi-API Research Engine]
     I --> J[News API]
     I --> K[Alpha Vantage API]
@@ -33,17 +33,17 @@ graph TB
     J --> M[Company Intelligence Report]
     K --> M
     L --> M
-    
+
     N[Interview Preparation] --> C
     C --> O[Customized Interview Questions]
-    
+
     D --> P[Career Dashboard]
     G --> P
     M --> P
     O --> P
-    
+
     P --> Q[Session Persistence Storage]
-    
+
     style A fill:#2196F3,stroke:#1976D2,stroke-width:2px,color:#fff
     style B fill:#4CAF50,stroke:#388E3C,stroke-width:2px,color:#fff
     style C fill:#FF9800,stroke:#F57C00,stroke-width:2px,color:#fff
@@ -86,7 +86,8 @@ HireEdge AI is a comprehensive career assistant that gives you the **competitive
 - **Multi-layered analysis** across all career components
 
 ### Complete Session Persistence
-- All analyses saved with timestamps
+- All analyses saved to local JSON file with timestamps
+- Survives browser refresh and page reloads
 - Cross-section data availability
 - Debug storage tracking for transparency
 
@@ -115,7 +116,7 @@ HireEdge AI is a comprehensive career assistant that gives you the **competitive
    ```bash
    pip install -r requirements.txt
    ```
-   
+
    **Note**: This includes LangChain for AI orchestration and Google Gemini integration.
 
 3. **Set up your API keys**
@@ -155,7 +156,7 @@ Upload Resume → AI Analysis → Job Description Input → Company Research →
 | Company Research | News API + Alpha Vantage | Real-time company insights, financial data |
 | Job Matching | AI Compatibility Algorithm | Match percentage, skill gap analysis |
 | Interview Prep | Context-aware AI | Customized questions, company-specific prep |
-| Data Persistence | Streamlit Session State | Cross-session availability, debug tracking |
+| Data Persistence | Local JSON + Streamlit Session State | Cross-session availability, debug tracking |
 
 ## How to Use HireEdge AI
 
