@@ -536,8 +536,11 @@ if st.session_state.resume_text:
 else:
     st.sidebar.info("📝 No resume loaded")
 
-if st.session_state.analysis_results:
-    st.sidebar.success(f"✅ {len(st.session_state.analysis_results)} analyses")
+st.session_state.setdefault("developer_mode", False)
+st.sidebar.markdown("---")
+st.session_state.developer_mode = st.sidebar.checkbox(
+    "🛠️ Developer mode", value=st.session_state.developer_mode
+)
 
 if st.session_state.company_research:
     st.sidebar.success(f"✅ {len(st.session_state.company_research)} companies")
@@ -844,13 +847,14 @@ elif page == "🎯 Job Matcher":
         _sync_session_to_disk()
 
     # Add debug storage information
-    with st.expander("🗂️ Debug: Storage Information", expanded=False):
-        st.markdown("**Current Session State:**")
-        st.write(f"Total Job Match Records: {len(st.session_state.job_match_results)}")
-        if st.session_state.job_match_results:
-            st.write("Stored Job Matches:", list(st.session_state.job_match_results.keys()))
-            for job_key, data in st.session_state.job_match_results.items():
-                st.write(f"- {job_key}: {data.get('timestamp', 'No timestamp')} (Score: {data.get('compatibility_score', 'N/A')})")
+    if st.session_state.developer_mode:
+        with st.expander("🗂️ Debug: Storage Information", expanded=False):
+            st.markdown("**Current Session State:**")
+            st.write(f"Total Job Match Records: {len(st.session_state.job_match_results)}")
+            if st.session_state.job_match_results:
+                st.write("Stored Job Matches:", list(st.session_state.job_match_results.keys()))
+                for job_key, data in st.session_state.job_match_results.items():
+                    st.write(f"- {job_key}: {data.get('timestamp', 'No timestamp')} (Score: {data.get('compatibility_score', 'N/A')})")
 
     if st.button("🎯 Analyze Job Match", type="primary"):
         if st.session_state.resume_text and job_description:
@@ -930,13 +934,14 @@ elif page == "🏢 Company Research":
         st.markdown("---")
 
     # Add debug storage information
-    with st.expander("🗂️ Debug: Storage Information", expanded=False):
-        st.markdown("**Current Session State:**")
-        st.write(f"Total Company Research Records: {len(st.session_state.company_research)}")
-        if st.session_state.company_research:
-            st.write("Stored Companies:", list(st.session_state.company_research.keys()))
-            for company, data in st.session_state.company_research.items():
-                st.write(f"- {company}: {data.get('timestamp', 'No timestamp')} ({len(str(data.get('analysis', ''))):.0f} chars)")
+    if st.session_state.developer_mode:
+        with st.expander("🗂️ Debug: Storage Information", expanded=False):
+            st.markdown("**Current Session State:**")
+            st.write(f"Total Company Research Records: {len(st.session_state.company_research)}")
+            if st.session_state.company_research:
+                st.write("Stored Companies:", list(st.session_state.company_research.keys()))
+                for company, data in st.session_state.company_research.items():
+                    st.write(f"- {company}: {data.get('timestamp', 'No timestamp')} ({len(str(data.get('analysis', ''))):.0f} chars)")
 
     company_name = st.text_input(
         "Company Name:",
@@ -1030,13 +1035,14 @@ elif page == "💼 Interview Prep":
             st.warning("⚠️ Add company in Company Research")
 
     # Add debug storage information
-    with st.expander("🗂️ Debug: Storage Information", expanded=False):
-        st.markdown("**Current Session State:**")
-        st.write(f"Total Interview Prep Records: {len(st.session_state.interview_prep)}")
-        if st.session_state.interview_prep:
-            st.write("Stored Interview Preps:", list(st.session_state.interview_prep.keys()))
-            for prep_key, data in st.session_state.interview_prep.items():
-                st.write(f"- {prep_key}: {data.get('timestamp', 'No timestamp')} ({len(str(data.get('analysis', ''))):.0f} chars)")
+    if st.session_state.developer_mode:
+        with st.expander("🗂️ Debug: Storage Information", expanded=False):
+            st.markdown("**Current Session State:**")
+            st.write(f"Total Interview Prep Records: {len(st.session_state.interview_prep)}")
+            if st.session_state.interview_prep:
+                st.write("Stored Interview Preps:", list(st.session_state.interview_prep.keys()))
+                for prep_key, data in st.session_state.interview_prep.items():
+                    st.write(f"- {prep_key}: {data.get('timestamp', 'No timestamp')} ({len(str(data.get('analysis', ''))):.0f} chars)")
 
     if st.button("🎯 Generate Interview Prep", type="primary"):
         if st.session_state.job_description or st.session_state.company_name:
