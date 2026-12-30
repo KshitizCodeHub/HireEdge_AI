@@ -569,9 +569,17 @@ st.sidebar.markdown("---")
 
 # Navigation
 st.sidebar.markdown("### 🛠️ Tools")
+_nav_options = ["🏠 Home", "📝 Resume Analyzer", "🎯 Job Matcher", "🏢 Company Research", "💼 Interview Prep", "📊 Dashboard"]
+# Apply navigation override from home page buttons
+if "_nav" in st.session_state and st.session_state["_nav"] in _nav_options:
+    _default_idx = _nav_options.index(st.session_state["_nav"])
+    del st.session_state["_nav"]
+else:
+    _default_idx = 0
 page = st.sidebar.selectbox(
     "Navigation Menu",
-    ["🏠 Home", "📝 Resume Analyzer", "🎯 Job Matcher", "🏢 Company Research", "💼 Interview Prep", "📊 Dashboard"],
+    _nav_options,
+    index=_default_idx,
     label_visibility="collapsed"
 )
 
@@ -597,6 +605,9 @@ if page == "🏠 Home":
         <p>Upload your resume and get AI-powered optimization suggestions with ATS compatibility analysis</p>
         </div>
         """, unsafe_allow_html=True)
+        if st.button("Open Resume Optimizer", key="home_resume", use_container_width=True):
+            st.session_state["_nav"] = "📝 Resume Analyzer"
+            st.rerun()
 
     with col2:
         st.markdown("""
@@ -605,6 +616,9 @@ if page == "🏠 Home":
         <p>Compare your resume against job descriptions and identify skill gaps with precise match scoring</p>
         </div>
         """, unsafe_allow_html=True)
+        if st.button("Open Job Matcher", key="home_match", use_container_width=True):
+            st.session_state["_nav"] = "🎯 Job Matcher"
+            st.rerun()
 
     with col3:
         st.markdown("""
@@ -613,11 +627,25 @@ if page == "🏠 Home":
         <p>Get comprehensive company research and practice interview questions tailored to your role</p>
         </div>
         """, unsafe_allow_html=True)
+        if st.button("Open Interview Prep", key="home_prep", use_container_width=True):
+            st.session_state["_nav"] = "💼 Interview Prep"
+            st.rerun()
 
-    st.markdown("### 🚀 Get Started")
-    st.markdown('<div style="text-align: center;">', unsafe_allow_html=True)
-    st.info("👈 Choose a tool from the sidebar to begin optimizing your career!")
-    st.markdown('</div>', unsafe_allow_html=True)
+    st.markdown("---")
+    st.markdown("### 🚀 Quick Actions")
+    qa1, qa2, qa3 = st.columns(3)
+    with qa1:
+        if st.button("🏢 Company Research", key="home_company", use_container_width=True):
+            st.session_state["_nav"] = "🏢 Company Research"
+            st.rerun()
+    with qa2:
+        if st.button("📊 Dashboard", key="home_dash", use_container_width=True):
+            st.session_state["_nav"] = "📊 Dashboard"
+            st.rerun()
+    with qa3:
+        if st.button("📝 Resume Analyzer", key="home_resume2", use_container_width=True):
+            st.session_state["_nav"] = "📝 Resume Analyzer"
+            st.rerun()
 
 # RESUME ANALYZER PAGE
 elif page == "📝 Resume Analyzer":
