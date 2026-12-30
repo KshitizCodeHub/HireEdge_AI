@@ -527,10 +527,6 @@ st.markdown("""
 st.sidebar.title("⚡ HireEdge AI")
 st.sidebar.markdown("*Your AI-Powered Career Strategist*")
 
-# Sidebar navigation
-st.sidebar.title("⚡ HireEdge AI")
-st.sidebar.markdown("*Your AI-Powered Career Strategist*")
-
 # Compact session status
 st.sidebar.markdown("---")
 resume_status = "✅ Resume loaded" if st.session_state.resume_text else "📝 No resume"
@@ -619,7 +615,9 @@ if page == "🏠 Home":
         """, unsafe_allow_html=True)
 
     st.markdown("### 🚀 Get Started")
+    st.markdown('<div style="text-align: center;">', unsafe_allow_html=True)
     st.info("👈 Choose a tool from the sidebar to begin optimizing your career!")
+    st.markdown('</div>', unsafe_allow_html=True)
 
 # RESUME ANALYZER PAGE
 elif page == "📝 Resume Analyzer":
