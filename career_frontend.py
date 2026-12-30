@@ -527,14 +527,20 @@ st.markdown("""
 st.sidebar.title("⚡ HireEdge AI")
 st.sidebar.markdown("*Your AI-Powered Career Strategist*")
 
-# Show persistent data status with details
+# Sidebar navigation
+st.sidebar.title("⚡ HireEdge AI")
+st.sidebar.markdown("*Your AI-Powered Career Strategist*")
+
+# Compact session status
 st.sidebar.markdown("---")
-st.sidebar.markdown("### 📊 Session Data")
-st.sidebar.markdown('<style>[data-testid="stSidebar"] .element-container ul li { color: #00d4ff; font-size: 0.75rem; margin: 0.05rem 0; } [data-testid="stSidebar"] .stText { font-size: 0.75rem; margin: 0.05rem 0; line-height: 1.2; }</style>', unsafe_allow_html=True)
-if st.session_state.resume_text:
-    st.sidebar.success(f"✅ Resume loaded ({len(st.session_state.resume_text)} chars)")
-else:
-    st.sidebar.info("📝 No resume loaded")
+resume_status = "✅ Resume loaded" if st.session_state.resume_text else "📝 No resume"
+analysis_count = len(st.session_state.analysis_results) if st.session_state.analysis_results else 0
+company_count = len(st.session_state.company_research) if st.session_state.company_research else 0
+match_count = len(st.session_state.job_match_results) if st.session_state.job_match_results else 0
+st.sidebar.markdown(
+    f"**Status:** {resume_status} · "
+    f"{analysis_count} analyses · {company_count} companies · {match_count} matches"
+)
 
 st.session_state.setdefault("developer_mode", False)
 st.sidebar.markdown("---")
@@ -542,29 +548,19 @@ st.session_state.developer_mode = st.sidebar.checkbox(
     "🛠️ Developer mode", value=st.session_state.developer_mode
 )
 
-if st.session_state.company_research:
-    st.sidebar.success(f"✅ {len(st.session_state.company_research)} companies")
-
-if st.session_state.job_match_results:
-    st.sidebar.success(f"✅ {len(st.session_state.job_match_results)} matches")
+# Debug info only in developer mode
+if st.session_state.developer_mode:
+    with st.sidebar.expander("🔍 Debug Info", expanded=False):
+        st.text(f"Resume: {len(st.session_state.resume_text) if st.session_state.resume_text else 0} chars")
+        if st.session_state.analysis_results:
+            st.text(f"Analyses: {', '.join(st.session_state.analysis_results.keys())}")
+        if st.session_state.company_research:
+            companies = list(st.session_state.company_research.keys())
+            st.text(f"Companies ({len(companies)}): {', '.join(companies[:3])}{'...' if len(companies) > 3 else ''}")
+        if st.session_state.job_match_results:
+            st.text(f"Matches: {len(st.session_state.job_match_results)}")
 
 st.sidebar.markdown("---")
-
-# Compact debug info
-with st.sidebar.expander("🔍 Debug Info", expanded=False):
-    st.text(f"Resume: {len(st.session_state.resume_text) if st.session_state.resume_text else 0} chars")
-    if st.session_state.analysis_results:
-        st.text(f"Analyses: {', '.join(st.session_state.analysis_results.keys())}")
-    if st.session_state.company_research:
-        companies = list(st.session_state.company_research.keys())
-        st.text(f"Companies ({len(companies)}): {', '.join(companies[:2])}{'...' if len(companies) > 2 else ''}")
-        # Show last research timestamp
-        if companies:
-            last_company = companies[-1]
-            if 'timestamp' in st.session_state.company_research[last_company]:
-                st.text(f"Last: {st.session_state.company_research[last_company]['timestamp']}")
-    if st.session_state.job_match_results:
-        st.text(f"Matches: {len(st.session_state.job_match_results)}")
 
 if st.sidebar.button("🗑️ Clear All Data"):
     for key in ['resume_text', 'job_description', 'company_name', 'analysis_results', 'company_research', 'job_match_results', 'interview_prep']:
@@ -575,9 +571,10 @@ if st.sidebar.button("🗑️ Clear All Data"):
 
 st.sidebar.markdown("---")
 
-st.sidebar.markdown("### 🛠️ Choose Your Tool:")
+# Navigation
+st.sidebar.markdown("### 🛠️ Tools")
 page = st.sidebar.selectbox(
-    "Navigation Menu",  # Proper label for accessibility
+    "Navigation Menu",
     ["🏠 Home", "📝 Resume Analyzer", "🎯 Job Matcher", "🏢 Company Research", "💼 Interview Prep", "📊 Dashboard"],
     label_visibility="collapsed"
 )
